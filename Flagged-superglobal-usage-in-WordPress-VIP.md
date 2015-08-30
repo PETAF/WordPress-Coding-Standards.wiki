@@ -29,10 +29,10 @@ if ( isset( $_GET['post'] ) && absint( $_GET['post'] ) == get_option( 'page_on_f
 
 Note that the `$_GET` usage inside the `isset()` is already excluded from the sanitization check.
 
-The two warnings are produced by [SuperGlobalInputUsageSniff](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/master/WordPress/Sniffs/VIP/SuperGlobalInputUsageSniff.php). This basically flags every occurrence of a superglobal, every time you run the request. To avoid these warnings, once the code has been checked, you can add a `// input var okay` (**note** the spelling of `okay`) comment to the end of the line where the superglobal is referenced.
+The two warnings are produced by [SuperGlobalInputUsageSniff](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/blob/master/WordPress/Sniffs/VIP/SuperGlobalInputUsageSniff.php). This basically flags every occurrence of a superglobal, every time you run the request. To avoid these warnings, once the code has been checked, you can add a `// Input var okay.` (**note** the spelling of `okay`) comment to the end of the line where the superglobal is referenced.
 
 ~~~php
-if ( isset( $_GET['post'] ) && absint( $_GET['post'] ) == get_option( 'page_on_front' ) ) { // input var okay
+if ( isset( $_GET['post'] ) && absint( $_GET['post'] ) == get_option( 'page_on_front' ) ) { // Input var okay.
 ~~~
 
 This string is case-insensitive, and can be prefixed or suffixed. It **must** be a `//` line comment and not a `/* ... */` block comment. It **must** be at the end of the line, and not the line after.
