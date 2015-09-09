@@ -10,6 +10,9 @@ The last line in the following block of code is safe, but will normally be flagg
 function some_html() {
     return '<strong>bar</strong>';
 }
+
+$foo = some_html();
+
 echo $foo; // WPCS: XSS ok.
 ```
 
@@ -23,6 +26,9 @@ Multiple flags can be combined in one comment like this:
 function some_html() {
     return '<strong>bar</strong>';
 }
+
+$foo = some_html();
+
 echo $foo; // WPCS: XSS ok, sanitization ok.
 ```
 
@@ -59,3 +65,40 @@ echo $foo; // WPCS: XSS ok, sanitization ok.
 ### Database query without caching
 
 `// WPCS: cache ok.`
+
+## When to Use
+
+These flags are provided for convenience, but using them should generally be avoided. Most of the time you can fix the error by either refactoring your code, or by updating the configuration of WPCS.
+
+Using our example above, ideally we might refactor the code to be something like this:
+
+```php
+function some_html() {
+    echo '<strong>bar</strong>';
+}
+```
+
+This not only pleases WPCS, but it also makes it easier for you to see that the output is safe when reviewing the code.
+
+Another possibility would be a less drastic refactoring of the code, in combination with an improved configuration for WPCS. If the `some_html()` function's return value is always escaped, we could add it to the list of auto-escaped functions by adding this in our XML config file:
+
+
+```xml
+	<rule ref="WordPress.XSS.EscapeOutput">
+		<properties>
+			<property name="customAutoEscapedFunctions" value="some_html" type="array" />
+		</properties>
+	</rule>
+```
+
+Then, if we refactored the code like this, WPCS would know that the value was escaped, and would automatically suppress the error:
+
+```php
+function some_html() {
+    return '<strong>bar</strong>';
+}
+
+echo some_html();
+```
+
+There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut WPCS up, you also improve your code in the process!
