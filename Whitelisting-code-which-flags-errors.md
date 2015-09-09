@@ -58,11 +58,11 @@ echo $foo; // WPCS: XSS ok, sanitization ok.
 
 `// WPCS: input var ok.`
 
-### Direct database query
+### Direct database query*
 
 `// WPCS: db call ok.`
 
-### Database query without caching
+### Database query without caching*
 
 `// WPCS: cache ok.`
 
@@ -101,3 +101,6 @@ echo some_html();
 ```
 
 There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
+
+---
+\* The `cache` and `db call` flags can only be used individually. They currently can't be mixed with other flags.
