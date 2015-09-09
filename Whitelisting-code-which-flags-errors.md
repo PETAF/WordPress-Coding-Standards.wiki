@@ -82,13 +82,12 @@ This not only pleases WPCS, but it also makes it easier for you to see that the 
 
 Another possibility would be a less drastic refactoring of the code, in combination with an improved configuration for WPCS. If the `some_html()` function's return value is always escaped, we could add it to the list of auto-escaped functions by adding this in our XML config file:
 
-
 ```xml
-	<rule ref="WordPress.XSS.EscapeOutput">
-		<properties>
-			<property name="customAutoEscapedFunctions" value="some_html" type="array" />
-		</properties>
-	</rule>
+<rule ref="WordPress.XSS.EscapeOutput">
+	<properties>
+		<property name="customAutoEscapedFunctions" value="some_html" type="array" />
+	</properties>
+</rule>
 ```
 
 Then, if we refactored the code like this, WPCS would know that the value was escaped, and would automatically suppress the error:
@@ -101,4 +100,4 @@ function some_html() {
 echo some_html();
 ```
 
-There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut WPCS up, you also improve your code in the process!
+There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
