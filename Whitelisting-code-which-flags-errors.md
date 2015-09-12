@@ -32,6 +32,14 @@ $foo = some_html();
 echo $foo; // WPCS: XSS ok, sanitization ok.
 ```
 
+For multi-line statements, the inline comment should be placed on the last line, after the closing semi-colon:
+
+```php
+printf( '%s',
+    $foo
+); // WPCS: XSS ok.
+```
+
 ## Available flags for whitelists
 
 ### Escaping / XSS
