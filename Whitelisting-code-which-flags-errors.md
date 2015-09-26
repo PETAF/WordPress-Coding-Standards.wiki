@@ -32,12 +32,12 @@ $foo = some_html();
 echo $foo; // WPCS: XSS ok, sanitization ok.
 ```
 
-For multi-line statements, the inline comment should be placed on the last line, after the closing semi-colon:
+For multi-line statements, the inline comment should be placed at the end of the first line*:
 
 ```php
-printf( '%s',
+printf( '%s', // WPCS: XSS ok.
     $foo
-); // WPCS: XSS ok.
+);
 ```
 
 ## Available flags for whitelists
@@ -111,4 +111,4 @@ echo some_html();
 There are cases where refactoring is impractical or impossible, but usually you can avoid littering your code with these flags by doing just a very little work. That way, you not only shut up WPCS, you also improve your code in the process!
 
 ---
-\* The `cache` and `db call` flags can only be used individually. They currently can't be mixed with other flags.
+\* For historical reasons, the `cache` and `db call` flags cannot currently be used together, although each of them can be used along with any other flags. They also behave slightly different than other flags when used in multi-line statements: other flags need to come at the end of the first line of the statement, while these two are required to come after the `;` on the last line instead.
