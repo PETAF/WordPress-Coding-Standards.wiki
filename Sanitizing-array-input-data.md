@@ -33,7 +33,7 @@ if ( is_array( $taxonomies ) ) {
 
 There are several different ways that you can avoid this error, by refactoring the code.
 
-# Refactoring to a Function
+## Refactoring to a Function
 
 One option is to put the sanitization code into a function. We'll call it  `my_sanitize_announcement_data()`. You can use the function to sanitize the input data:
 
@@ -55,7 +55,7 @@ Then, add that function to the list of custom sanitizing functions:
 
 WPCS will now automatically recognize that your input is being sanitized.
 
-# Refactoring to sanitize smaller bits
+## Refactoring to sanitize smaller bits
 
 A second option that will work in some cases, is to change the code to sanitize each part of the array separately, instead of all at once.
 
