@@ -2,7 +2,7 @@
 
 Sometimes you get an error like this when the data really is being sanitized, but it requires special handling because it is a multi-dimensional array. Like this for example:
 
-```
+```php
 $_POST['announcement']['display'] =
 array (
   'verticals' => 
