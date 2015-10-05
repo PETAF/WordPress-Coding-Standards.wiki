@@ -62,6 +62,10 @@ printf( '%s', // WPCS: XSS ok.
 
 `// WPCS: override ok.`
 
+### Unprepared SQL
+
+`// WPCS: unprepared SQL ok.`
+
 ### Use of superglobal
 
 `// WPCS: input var okay`
