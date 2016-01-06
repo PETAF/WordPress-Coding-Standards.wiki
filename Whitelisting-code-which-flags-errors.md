@@ -68,7 +68,7 @@ printf( '%s', // WPCS: XSS ok.
 
 ### Use of superglobal
 
-`// WPCS: input var okay`
+`// WPCS: input var okay.`
 
 ### Direct database query*
 
