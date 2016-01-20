@@ -76,5 +76,5 @@ In this case, instead of attempting to sanitize `$_POST['data']` as a whole, `$_
 ```php
 $is_true = (bool) $_POST['data']['bool'];
 
-$array = array_map( wp_unslash( $_POST['data']['array'] ), 'sanitize_text_field' );
+$array = array_map( 'sanitize_text_field', wp_unslash( $_POST['data']['array'] ) );
 ```
