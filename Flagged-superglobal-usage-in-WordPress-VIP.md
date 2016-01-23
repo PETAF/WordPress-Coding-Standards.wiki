@@ -21,7 +21,7 @@ FOUND 1 ERROR(S) AND 2 WARNING(S) AFFECTING 1 LINE(S)
 --------------------------------------------------------------------------------
 ~~~
 
-The last error is that the value in the `$_GET` superglobal array was not sanitized, and is easy to fix (here, with `absint()`:
+The last error is that the value in the `$_GET` superglobal array was not sanitized, and is easy to fix (here, with `absint()`):
 
 ~~~php
 if ( isset( $_GET['post'] ) && absint( $_GET['post'] ) == get_option( 'page_on_front' ) ) {
@@ -36,3 +36,16 @@ if ( isset( $_GET['post'] ) && absint( $_GET['post'] ) == get_option( 'page_on_f
 ~~~
 
 This string is case-insensitive, and can be prefixed or suffixed. It **must** be a `//` line comment and not a `/* ... */` block comment. It **must** be at the end of the line, and not the line after.
+
+If you really don't want to use this sniff, you can disable it entirely by excluding it in your [custom ruleset](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-ruleset.xml):
+
+```xml
+<?xml version="1.0"?>
+<ruleset name="Custom">
+	<description>My custom ruleset</description>
+
+	<rule ref="WordPress">
+		<exclude name="WordPress.VIP.SuperGlobalInputUsage" />
+	</rule>
+</ruleset>
+```
