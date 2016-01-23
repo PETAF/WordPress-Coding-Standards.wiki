@@ -49,3 +49,5 @@ If you really don't want to use this sniff, you can disable it entirely by exclu
 	</rule>
 </ruleset>
 ```
+
+You can tell PHPCS to use your custom standard using the `--standard=/path/to/custom/ruleset.xml` or by putting the `ruleset.xml` file in the root of your project.
