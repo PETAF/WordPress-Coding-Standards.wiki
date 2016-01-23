@@ -27,6 +27,14 @@ if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) {
 
 Any time that you are accessing input data, you need to first validate that the data you want was really included in the request. That's what this error is for.
 
+In addition to `isset()` you could also use `empty()` to validate the data. That allows you to check that the value is sent and isn't empty at the same time:
+
+```php
+if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) {
+```
+
+This is sometimes useful.
+
 ## Slashing
 
 Let's look at another example:
