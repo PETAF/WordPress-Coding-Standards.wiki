@@ -78,6 +78,10 @@ printf( '%s', // WPCS: XSS ok.
 
 `// WPCS: cache ok.`
 
+### Slow taxonomy queries
+
+`// WPCS: tax_query ok.`
+
 ## When to Use
 
 These flags are provided for convenience, but using them should generally be avoided. Most of the time you can fix the error by either refactoring your code, or by updating the configuration of WPCS.
