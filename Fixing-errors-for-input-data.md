@@ -5,7 +5,7 @@ There are several different sniffs that will flag code that uses input data (the
 If you have the following code:
 
 ```php
-if ( 'Yes' === $_POST['auth_step'] ) ) {
+if ( 'Yes' === $_POST['auth_step'] ) ) { // ...
 ```
 
 You'll get an error about a non-validated input variable. You might get the following errors:
@@ -22,7 +22,7 @@ Our focus right now is that "non-validated input variable" error. What does that
 WPCS is asking you to *validate* that the `auth_step` key even exists in the `$_POST` array. To fix that error, you'd modify your code to look like this:
 
 ```php
-if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) {
+if ( isset( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) { // ...
 ```
 
 Any time that you are accessing input data, you need to first validate that the data you want was really included in the request. That's what this error is for.
@@ -30,7 +30,7 @@ Any time that you are accessing input data, you need to first validate that the 
 In addition to `isset()` you could also use `empty()` to validate the data. That allows you to check that the value is sent and isn't empty at the same time:
 
 ```php
-if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) {
+if ( ! empty( $_POST['auth_step'] ) && 'Yes' === $_POST['auth_step'] ) ) { // ...
 ```
 
 This is sometimes useful.
@@ -41,7 +41,7 @@ Let's look at another example:
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
-    $foo = $_POST['foo'];
+    $foo = $_POST['foo']; // ...
 ```
 
 In this example we are properly validating that the `foo` key is set in the `$_POST` array before attempting to access it. But we'll likely get these other errors:
@@ -60,7 +60,7 @@ To fix this error, we just need to *unslash* the input data before using it, lik
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
-    $foo = wp_unslash( $_POST['foo'] );
+    $foo = wp_unslash( $_POST['foo'] ); // ...
 ```
 
 ## Sanitization
@@ -75,7 +75,7 @@ Now we need to fix that. What WPCS is asking us to do is sanitize the input data
 
 ```php
 if ( isset( $_POST['foo'] ) ) {
-    $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) );
+    $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) ); // ...
 ```
 
 It is also possible that the input data could be a complex array structure. For more information on how to deal with that, see our wiki page on [sanitizing array input data](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Sanitizing-array-input-data).
@@ -95,8 +95,11 @@ WPCS is telling you that you are processing input data without [using an nonce t
 Let's take our previous example, and assume that you've added an nonce to the request, that will end up in `$_POST['foo_nonce']`. We'd verify that nonce like this:
 
 ```php
-if ( isset( $_POST['foo'], $_POST['foo_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['foo_nonce'] ), 'foo_action' ) ) {
-    $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) );
+if (
+    isset( $_POST['foo'], $_POST['foo_nonce'] ) 
+    && wp_verify_nonce( sanitize_key( $_POST['foo_nonce'] ), 'foo_action' )
+) {
+    $foo = sanitize_text_field( wp_unslash( $_POST['foo'] ) ); // ...
 ```
 
 This will fix the error.
