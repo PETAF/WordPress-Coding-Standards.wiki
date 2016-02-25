@@ -10,32 +10,32 @@ WPCS will tell give you an error like:
 
 > Expected next thing to be an escaping function, not $foo.
 
-If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could just whitelist the call to `wp_die()` so that WPCS will ignore this:
+If you are absolutely sure that all of the data in the `WP_Error` object is escaped, you could just whitelist the call to `wp_die()` so that WPCS will ignore it, like this:
 
 ```php
 wp_die( $foo ); // WPCS: xss ok.
 ```
 
-However, usually you'll want to actually sanitize the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for sanitizing a `WP_Error` object. So you'd have to create your own custom function, like this:
+However, usually you'll want to actually escape the `WP_Error` object instead of ignoring this issue. Unfortunately, WordPress doesn't include any functions for escaping a `WP_Error` object. So you'd have to create your own custom function, like this:
 
 ```php
 /**
- * Sanitize a WP_Error object for passing directly to wp_die().
+ * Escape a WP_Error object for passing directly to wp_die().
  *
  * The wp_die() function accepts an WP_Error object as the first parameter, but it
- * does not sanitize it's contents before printing it out to the user. By passing
+ * does not escape it's contents before printing it out to the user. By passing
  * the object through this function before giving it to wp_die(), the potential for
  * XSS should be avoided.
  *
  * Example:
  *
- * wp_die( my_prefix_sanitize_wp_error( $error ) );
+ * wp_die( my_prefix_escape_wp_error( $error ) );
  *
- * @param WP_Error $error The error to sanitize.
+ * @param WP_Error $error The error to escape.
  *
- * @return WP_Error The sanitized error.
+ * @return WP_Error The escaped error.
  */
-function my_prefix_sanitize_wp_error( $error ) {
+function my_prefix_escape_wp_error( $error ) {
 
 	$code = $error->get_error_code();
 
@@ -44,7 +44,7 @@ function my_prefix_sanitize_wp_error( $error ) {
 	if ( isset( $error_data[ $code ]['title'] ) ) {
 		$error_data[ $code ]['title'] = wp_kses(
 			$error->error_data[ $code ]['title']
-			, 'wordpoints_sanitize_wp_error_title'
+			, 'escape_wp_error_title'
 		);
 		$error->error_data = $error_data;
 	}
@@ -55,7 +55,7 @@ function my_prefix_sanitize_wp_error( $error ) {
 		foreach ( $errors as $key => $message ) {
 			$all_errors[ $code ][ $key ] = wp_kses(
 				$message
-				, 'wordpoints_sanitize_wp_error_message'
+				, 'escape_wp_error_message'
 			);
 		}
 	}
@@ -68,7 +68,7 @@ function my_prefix_sanitize_wp_error( $error ) {
 Then you could escape the `WP_Error` object like this:
 
 ```php
-    wp_die( my_prefix_sanitize_wp_error( $foo ) );
+    wp_die( my_prefix_escape_wp_error( $foo ) );
 ```
 
 Of course, WPCS won't recognize this as an escaping function unless you modify your custom PHPCS ruleset like so:
@@ -76,7 +76,7 @@ Of course, WPCS won't recognize this as an escaping function unless you modify y
 ```xml
 	<rule ref="WordPress.XSS.EscapeOutput">
 		<properties>
-			<property name="customEscapingFunctions" value="my_prefix_sanitize_wp_error" type="array" />
+			<property name="customEscapingFunctions" value="my_prefix_escape_wp_error" type="array" />
 		</properties>
 	</rule>
 ```
